@@ -14,6 +14,9 @@ const {
   hideFooter = false,
   hideSearch, // legacy flag
   showSearch = false,
+  title,
+  description,
+  canonical,
 } = Astro.props;
 const renderSearch = showSearch || hideSearch === false;
 ---
@@ -23,7 +26,7 @@ const renderSearch = showSearch || hideSearch === false;
   class="scroll-smooth selection:bg-accent-50 selection:text-accent-500"
 >
   <head>
-    <BaseHead />
+    <BaseHead title={title} description={description} canonical={canonical} />
   </head>
   <body class="bg-white flex flex-col lg:min-h-svh">
     {!hideNavigation && <Navigation />}

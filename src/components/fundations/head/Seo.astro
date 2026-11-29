@@ -1,15 +1,20 @@
 ---
 import { AstroSeo } from "@lexingtonthemes/seo";
+const {
+  title = "AI Tool Guru",
+  description = "Honest AI Tool Reviews for UK Small Businesses",
+  canonical = "https://aitoolguru.co.uk",
+} = Astro.props;
 ---
 
 <AstroSeo
-  title="AI Tool Guru"
-  description="Honest AI Tool Reviews for UK Small Businesses"
-  canonical="https://aitoolguru.co.uk"
+  title={title}
+  description={description}
+  canonical={canonical}
   openGraph={{
-    url: "https://aitoolguru.co.uk",
-    title: "AI Tool Guru",
-    description: "Honest AI Tool Reviews for UK Small Businesses",
+    url: canonical,
+    title: title,
+    description: description,
     images: [
       {
         url: "https://aitoolguru.co.uk/og-image.jpg",
@@ -32,12 +37,9 @@ import { AstroSeo } from "@lexingtonthemes/seo";
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://aitoolguru.co.uk/" />
-<meta property="og:title" content="AI Tool Guru" />
-<meta
-  property="og:description"
-  content="Honest AI Tool Reviews for UK Small Businesses"
-/>
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
 <meta
   property="og:image"
   content="https://aitoolguru.co.uk/og-image.jpg"
@@ -45,19 +47,16 @@ import { AstroSeo } from "@lexingtonthemes/seo";
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content="https://aitoolguru.co.uk/" />
-<meta property="twitter:title" content="AI Tool Guru" />
-<meta
-  property="twitter:description"
-  content="Honest AI Tool Reviews for UK Small Businesses"
-/>
+<meta property="twitter:url" content={canonical} />
+<meta property="twitter:title" content={title} />
+<meta property="twitter:description" content={description} />
 <meta
   property="twitter:image"
   content="https://aitoolguru.co.uk/og-image.jpg"
 />
 
 <!-- Canonical URL -->
-<link rel="canonical" href="https://aitoolguru.co.uk/" />
+<link rel="canonical" href={canonical} />
 
 <!-- Additional SEO -->
 <meta name="robots" content="index, follow" />
